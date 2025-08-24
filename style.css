@@ -29,6 +29,33 @@ body {
     color: var(--text-color);
 }
 
+/* Reusable Text Styles */
+.section-heading {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.section-heading span {
+    color: var(--main-color);
+}
+
+.section-subheading {
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    color: var(--main-color);
+    text-align: center;
+}
+
+.section-text {
+    font-size: 1.8rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
 /* Header */
 .header {
     position: fixed;
@@ -68,6 +95,8 @@ body {
     display: none;
     cursor: pointer;
 }
+
+/* Home */
 .home {
     min-height: 100vh;
     padding: 10rem 9% 2rem;
@@ -76,6 +105,7 @@ body {
     justify-content: space-between;
     gap: 2rem;
 }
+
 .home-content {
     max-width: 600px;
 }
@@ -95,6 +125,7 @@ body {
     font-size: 3rem;
     font-weight: 700;
 }
+
 .home-content p {
     font-size: 1.6rem;
     margin: 2rem 0;
@@ -127,6 +158,8 @@ body {
     max-width: 100%;
     border-radius: 50%;
 }
+
+/* Buttons */
 .btn {
     display: inline-block;
     padding: 1rem 2.8rem;
@@ -139,19 +172,418 @@ body {
     color: var(--second-bg-color);
     margin-top: 2rem;
     letter-spacing: 2px;
-    transition: 1sec;
-    border-radius: 50%;
+    transition: 0.3s ease;
 }
-.btn:hover{
+
+.btn:hover {
     box-shadow: none;
 }
 
+/* About */
 .about-img img {
-    width: 300px;
-    height: 300px;
+    width: 500px;
+    height: 500px;
     object-fit: cover;
     border-radius: 50%;
+    box-shadow: 0 0 40px var(--main-color);
+    /* blur shadow */
 }
-.about-img{
-    margin-left: 200px;
+
+.about-img {
+    margin-right: 10px;
+    margin-top: 100px;
+}
+
+.about {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 2rem;
+    background: var(--second-bg-color);
+    padding: 5rem 9%;
+    padding-top: 5%;
+}
+
+.about .section-heading,
+.about .section-subheading {
+    text-align: left;
+}
+
+/* Services */
+.service {
+    padding-top: 10%;
+    padding-bottom: 15%;
+    text-align: center;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.services.box {
+    background: var(--second-bg-color);
+    padding: 2rem;
+    border-radius: 2rem;
+    transition:0.3s ease;
+}
+
+.services.box:hover {
+    transform: translateY(-10px);
+        box-shadow: 0 0 10px var(--main-color);
+}
+
+.services.box i {
+    font-size: 8rem;
+    color: var(--main-color);
+    margin-bottom: 1.2rem;
+}
+/* Portfolio */
+.portfolio {
+    padding: 8rem 9%;
+    background: var(--second-bg-color);
+    text-align: center;
+}
+
+.portfolio h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4rem;
+}
+
+.portfolio h1 span {
+    color: var(--main-color);
+}
+
+.portfolio-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.portfolio-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    cursor: pointer;
+}
+
+.portfolio-box img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-box h4,
+.portfolio-box p {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    opacity: 0;
+    transition: all 0.5s ease;
+    text-align: center;
+    width: 90%;
+    color: #fff;
+}
+
+.portfolio-box h4 {
+    bottom: 70px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--main-color);
+}
+
+.portfolio-box p {
+    bottom: 30px;
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+
+.portfolio-box:hover img {
+    transform: scale(1.1);
+    filter: brightness(0.4);
+}
+
+.portfolio-box:hover h4,
+.portfolio-box:hover p {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+.contact {
+    margin-top: 50px;
+    padding: 8rem 9%;
+    background: var(--bg-color);
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 4rem;
+    color: #fff;
+    margin-bottom: 3rem;
+}
+
+.contact h2 span {
+    color: var(--main-color);
+}
+
+/* Form layout */
+.contact form {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact .input-box {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    /* makes it responsive */
+}
+
+.contact .input-box input,
+.contact textarea {
+    flex: 1;
+    padding: 1.2rem;
+    border: none;
+    outline: none;
+    background: var(--second-bg-color);
+    color: #fff;
+    font-size: 1.6rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    transition: 0.3s ease;
+}
+
+/* Full width textarea */
+.contact textarea {
+    resize: none;
+    min-height: 150px;
+}
+
+/* Input focus effect */
+.contact .input-box input:focus,
+.contact textarea:focus {
+    border: 2px solid var(--main-color);
+    box-shadow: 0 0 10px var(--main-color);
+}
+
+/* Submit Button */
+.contact .btn {
+    align-self: center;
+    margin-top: 1rem;
+    cursor: pointer;
+    border: none;
+}
+/* ------------------------- */
+/* Responsive Design */
+/* ------------------------- */
+
+/* Large Tablets */
+@media (max-width: 1024px) {
+    html {
+        font-size: 55%;
+        /* scale text slightly */
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+        padding: 8rem 5% 2rem;
+    }
+
+    .home-img img {
+        width: 28rem;
+        margin-top: 2rem;
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+        padding: 6rem 5%;
+    }
+
+    .about-img {
+        margin: 0 auto 3rem;
+    }
+
+    .services-container {
+        flex-wrap: wrap;
+        gap: 3rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    html {
+        font-size: 50%;
+    }
+
+    #menu-icon {
+        display: block;
+        /* show menu icon */
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--second-bg-color);
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 0;
+        display: none;
+        /* toggle via JS */
+    }
+
+    .navbar a {
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    .services-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .portfolio-container {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .contact .input-box {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .contact form {
+        gap: 1.5rem;
+    }
+
+    .contact h2 {
+        font-size: 3.2rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    html {
+        font-size: 45%;
+    }
+
+    .home {
+        padding: 6rem 5% 2rem;
+    }
+
+    .home-content h1 {
+        font-size: 3.8rem;
+    }
+
+    .home-content h3 {
+        font-size: 2rem;
+    }
+
+    .home-img img {
+        width: 22rem;
+    }
+
+    .about-img img {
+        width: 250px;
+        height: 250px;
+    }
+
+    .portfolio h1 {
+        font-size: 3rem;
+    }
+
+    .portfolio-box h4 {
+        font-size: 1.6rem;
+    }
+
+    .portfolio-box p {
+        font-size: 1.2rem;
+    }
+
+    .contact {
+        padding: 5rem 6%;
+    }
+
+    .contact h2 {
+        font-size: 2.5rem;
+    }
+
+    .contact .btn {
+        width: 100%;
+        font-size: 1.4rem;
+        padding: 1rem;
+    }
+}/* Footer */
+.footer {
+    background: var(--second-bg-color);
+    padding: 2rem 9%;
+    text-align: center;
+    color: #fff;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-content p {
+    font-size: 1.4rem;
+    color: #aaa;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-social a {
+    font-size: 2rem;
+    color: var(--main-color);
+    transition: 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: #fff;
+}
+
+/* Scroll to Top Button */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--main-color);
+    color: #fff;
+    border: none;
+    outline: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    display: none;
+    /* hidden by default */
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+#scrollTopBtn:hover {
+    background: #fff;
+    color: var(--main-color);
 }
